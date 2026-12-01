@@ -148,14 +148,16 @@
             cmdHistory.push(sCmd)
             try {
               var evalCmd = eval(sCmd)
-              if (typeof evalCmd === "object") {
-                try { console.log(JSON.stringify(evalCmd)) }
-                catch (e) {
-                  try { console.log(JSON.stringify(evalCmd, censor(evalCmd))) }
-                  catch (e) { throw e }
+              if (evalCmd !== undefined) {
+                if (typeof evalCmd === "object") {
+                  try { console.log(JSON.stringify(evalCmd)) }
+                  catch (e) {
+                    try { console.log(JSON.stringify(evalCmd, censor(evalCmd))) }
+                    catch (e) { throw e }
+                  }
+                } else {
+                  console.log(evalCmd)
                 }
-              } else {
-                console.log(evalCmd)
               }
               this.value = ''
             } catch (e) {
